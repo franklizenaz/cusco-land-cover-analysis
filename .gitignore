@@ -32,7 +32,6 @@ data/*
 
 notebooks/*
 !notebooks/01_identify_area_polygon.ipynb
-!notebooks/03_mapbiomas_review.ipynb
 
 outputs/
 
@@ -47,3 +46,5 @@ outputs/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+.gitignore
