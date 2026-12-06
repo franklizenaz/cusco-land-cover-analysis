@@ -24,103 +24,68 @@ En esta investigación utilizaremos MapBiomas para:
 
 ---
 
-## 2. Primero: entender las clases que realmente nos interesan
+## 2. Clasificación de coberturas relevantes para el estudio
 
 La leyenda de la Colección 4 está organizada jerárquicamente. Los códigos de nivel superior agrupan clases; para el análisis píxel a píxel se utilizan los códigos de las clases específicas.
 
-### 2.1 Clases boscosas
+### 2.1. Coberturas boscosas
 
 | Código | Clase oficial | Interpretación para el estudio |
 |---:|---|---|
-| 3 | Bosque | Cobertura boscosa natural |
-| 4 | Bosque seco | Cobertura boscosa natural de ambientes secos |
-| 6 | Bosque inundable | Cobertura boscosa natural asociada a inundación |
-| 9 | Plantación forestal | Cobertura arbórea plantada; es antrópica, no debe sumarse automáticamente al bosque natural |
+| 3 | Bosque | Cobertura arbórea de dos tipos: los bosques muy húmedos de la zona norte del país y los relictos del centro y sur. Los primeros son siempre verdes, densos y con árboles que alcanzan hasta los 20 m. Los relictos se caracterizan por árboles dispersos, de porte bajo (hasta 10 m) y se ubican en laderas montañosas casi inaccesibles entre los 2800 y 3800 msnm o en zonas límites de actividad agrícola. |
 
-### 2.2 Clases agropecuarias
+### 2.2. Coberturas agropecuarias
 
 | Código | Clase oficial | Qué representa |
 |---:|---|---|
-| 21 | Mosaico agropecuario | Puede incluir ganadería, cereales, tubérculos y hortalizas en valles interandinos. |
-| 15 | Pasto (beta) | Puede incluir pastos naturales altoandinos y pasturas cultivadas. |
-| 40 | Arroz (beta) | Cultivo de arroz; Mapbiomas no reconoce esta clase dentro de la Región Cusco |
-| 35 | Palma aceitera | Cultivo de palma; Mapbiomas no reconoce esta clase dentro de la Región Cusco |
+| 21 | Mosaico agropecuario | Áreas de uso agropecuario, en las cuales no fue posible separar las clases agricultura y pasto. También incluye agroforesteria. En el bioma Andes predomina la ganadería y el cultivo de cereales, tubérculos y hortalizas, ubicados en el fondo y laderas de valles interandinos.|
+| 15 | Pasto (beta) | Áreas de pasto, plantado o natural, vinculadas a la actividad pecuaria. Los pastos naturales altoandinos están conformados por el grupo perteneciente a las gramíneas, seudogramíneas y hierbas. Las especies forrajeras cultivadas que existen en la región andina están conformadas por variedades de las especies alfalfa, avena y las pasturas asociadas Rye grass, Dactylis y trébol. |
 
-### 2.3 Otras clases que conviene reconocer
+### 2.3. Coberturas arbóreas de origen antrópico
+
+| Código | Clase oficial | Interpretación para el estudio |
+|---:|---|---|
+| 9 | Plantación forestal | Esta cobertura corresponde a todas las áreas forestadas por especies exóticas (Pinus sp y Eucalyptus sp.) ubicadas en tierras con aptitud forestal en la región andina, desde aproximadamente 3000 a 3800 msnm. En estas superficies se han establecido árboles que conforman una masa boscosa y que tiene un diseño, tamaño y especies definidas para cumplir objetivos específicos como plantación productiva, fuente energética, protección de zonas agrícolas, protección de laderas, protección de espejos de agua, detener la erosión del suelo y regular el agua de escorrentía. Esta plantación forestal se desarrolla muy bien en climas desde subhúmedo hasta húmedo, es decir, precipitación mayor a 500 mm/año. |
+
+### 2.4. Otras coberturas naturales
 
 | Código | Clase | Por qué tenerla presente |
 |---:|---|---|
-| 12 | Formación herbácea | Cobertura herbácea natural; en los Andes se asocia al pajonal.|
-| 66 | Matorral y otros arbustales | Cobertura natural no boscosa; puede aparecer como transición desde o hacia bosque. |
-| 82 | Herbazal inundable altoandino | La leyenda lo asocia a bofedales; no debe confundirse con pajonal ni con área agropecuaria. |
-| 24 | Infraestructura urbana | Permite identificar conversión a uso urbano. |
-| 30 | Minería | Permite identificar conversión asociada a actividad minera. |
-| 33 | Río, lago u océano | Cuerpo de agua. |
-| 34 | Glaciar | Cobertura glaciar. |
-| 92 | Superficie rocosa | Cobertura natural sin vegetación. |
+| 12 | Formación herbácea | Pajonales compuestos por vigorosas gramíneas y césped de puna de poca altura o casi al ras del suelo. Esta cobertura se encuentra aproximadamente entre 3000 y 4800 msnm.|
+| 66 | Matorral y otros arbustales | Cobertura vegetal con predominancia de arbustos (matorrales) y presencia de herbáceas, desde aproximadamente los 1500 hasta 3800 msnm, hasta el límite de los pajonales naturales. Se distinguen tres subtipos de matorral según las condiciones climáticas: Los matorrales a partir de 1500 msnm (norte del pais) son influenciados por la condición de humedad del suelo árido; los de piso medio y alto, entre los 2500 3800 msnm, están dominados por arbustos caducifolios y perennifolios en condiciones subhúmedas; y los del nivel superior, entre los 2000-3500 msnm (centro del país y valles interandinos), los 3500-3800 msnm (centro occidental) y entre los 3600 y 3800 (sur del país), donde en todos ellos existe mejor condición de humedad y menores valores de temperatura. |
+| 82 | Herbazal inundable altoandino | Cobertura vegetal siempre verde, compacta y almohadillada, ubicada en los fondos de valles fluvio-glaciales, conos volcánicos y planicies o terrazas altoandinas. Se encuentran a partir de los 3800 msnm, sobre suelos permanentemente inundados y de mal drenaje. Conocida también como Bofedales. |
+| 33 | Río, lago u océano | Extensión de agua superficial natural o artificial. Comprende ríos, lagos, lagunas, embalses y otros cuerpos de agua. |
+| 92 | Superficie rocosa | Rocas naturalmente expuestas sin cobertura de suelo con presencia de vegetación rupícola y fuertes pendientes. Se encuentran principalmente en las zonas periglaciares o los bosques de piedra. |
+| 68 | Otra área natural sin vegetación | Áreas naturales de escasa o nula vegetación no mapeadas en otras clases. Incluye suelos expuestos, conos de deyección, bordes de río, depósitos volcánicos, etc. |
 
----
+### 2.5. Coberturas antrópicas y otras superficies
 
-## 3. Diagnóstico exploratorio del departamento de Cusco
+| Código | Clase | Por qué tenerla presente |
+|---:|---|---|
+| 24 | Infraestructura urbana | Áreas asociadas a centros urbanos, dónde se han identificado edificaciones construidas. Además se incluyó diversos tipos de infraestructura como parques urbanos, carreteras, aeropuertos, áreas industriales, bases militares, estaciones eléctricas y plantas fotovoltáicas. Cabe resaltar que las áreas que han sido mapeadas, son aquellas cuya respuesta espectral ha permitido diferenciarla de otras coberturas, por ello centros poblados pequeños no han sido identificados. |
+| 30 | Minería | Áreas de extracción de minerales, con clara exposición del suelo, incluye metálica y no metálica. No se diferencia si es industrial, artesanal o ilegal. |
 
-Las estadísticas departamentales permiten caracterizar la distribución general de las coberturas en Cusco. Los valores de 2013 y 2025 se presentan como referencia regional y no representan la superficie de la provincia de Cusco.
+## 3. Limitaciones y consideraciones metodológicas
 
-Para obtener resultados provinciales, las bandas anuales de MapBiomas se procesan en Google Earth Engine (GEE) utilizando el límite de la provincia como área de análisis. Este procedimiento permite calcular superficies y transiciones dentro del polígono provincial, independientemente del nivel de agregación disponible en la plataforma web.
+- **Resolución espacial:** MapBiomas Perú tiene una resolución espacial de 30 m, por lo que las coberturas de dimensiones reducidas, los elementos dispersos y las transiciones en áreas pequeñas pueden no identificarse adecuadamente.
 
-| Clase | 2013 (ha) | 2025 (ha) | Variación (ha) |
-|---|---:|---:|---:|
-| Bosque | 3,315,707 | 3,300,925 | -14,782 |
-| Formación herbácea | 2,348,710 | 2,290,426 | -58,284 |
-| Mosaico agropecuario | 473,185 | 499,907 | +26,722 |
-| Matorral y otros arbustales | 369,125 | 360,800 | -8,325 |
-| Superficie rocosa | 211,272 | 220,449 | +9,177 |
-| Otra área natural sin vegetación | 107,020 | 106,357 | -663 |
-| Bosque inundable | 84,478 | 77,498 | -6,980 |
-| Herbazal inundable altoandino | 71,781 | 67,682 | -4,099 |
-| Río, lago u océano | 58,346 | 61,941 | +3,595 |
-| Pasto (beta) | 54,038 | 107,695 | +53,657 |
-| Glaciar | 40,631 | 31,903 | -8,728 |
-| Bosque seco | 22,876 | 23,147 | +271 |
-| Otra área antrópica sin vegetación | 9,783 | 13,255 | +3,472 |
-| Infraestructura urbana | 9,316 | 12,603 | +3,287 |
-| Playa | 15,203 | 12,183 | -3,020 |
-| Plantación forestal | 6,970 | 7,183 | +213 |
-| Minería | 1,967 | 6,454 | +4,487 |
-| No observado | 21 | 22 | +1 |
+- **Agrupación de usos agropecuarios:** La clase 21 (Mosaico agropecuario) integra agricultura, pastos, ganadería y sistemas agroforestales. Por tanto, no permite distinguir directamente la expansión de cultivos agrícolas de otros usos agropecuarios.
 
-*Superficies reportadas para el departamento de Cusco. La variación corresponde a la diferencia entre 2025 y 2013.*
+- **Interpretación de la clase 15:** La categoría Pasto (beta) comprende tanto pastos naturales como cultivados. En consecuencia, sus variaciones no pueden atribuirse exclusivamente a la expansión de actividades pecuarias ni utilizarse directamente como indicador de expansión agrícola.
 
-Como lectura inicial, el bosque (clase 3) disminuye en 14,782 ha; el bosque inundable (6) disminuye en 6,980 ha; y el bosque seco (4) aumenta en 271 ha. En conjunto, estas tres clases pasan de 3,423,061 ha a 3,401,570 ha, una disminución neta de 21,491 ha.
+- **Diferenciación de coberturas boscosas:** Las plantaciones forestales (clase 9) representan coberturas arbóreas establecidas mediante intervención humana y deben analizarse separadamente del bosque natural (clase 3). Su incorporación en los indicadores de superficie forestal podría alterar la interpretación de las pérdidas y ganancias de bosque natural.
 
-El mosaico agropecuario (21) aumenta en 26,722 ha y el pasto (15) en 53,657 ha. Sin embargo, la clase 15 requiere una interpretación cuidadosa y la clase 21 combina distintos usos agropecuarios. Estos aumentos **no demuestran que la superficie adicional provenga de la pérdida de bosque**.
+- **Limitaciones en la interpretación de las transiciones:** Los cambios entre clases representan diferencias en la clasificación anual de los píxeles y no necesariamente transformaciones verificadas en campo. Una transición entre bosque y otra cobertura no demuestra por sí sola deforestación, regeneración natural ni la causa de la transformación.
 
-### Ocupación territorial
+- **Diferencia entre cambios brutos y netos:** Las superficies que transitan hacia una cobertura no equivalen a su incremento neto. Este último depende también de las transiciones de salida. Por ello, las entradas, salidas y variaciones netas deben calcularse y reportarse por separado.
 
-La ocupación expresa la proporción de superficie que representa cada clase respecto al total clasificado en el territorio y año correspondiente. Considerando las clases con superficie reportada, el total clasificado es aproximadamente 7,191,471 ha en 2013 y 7,186,771 ha en 2025.
+- **Incertidumbre de clasificación:** Las matrices de transición pueden incorporar errores de clasificación de los mapas anuales. Las transiciones detectadas deben interpretarse considerando esta incertidumbre y, cuando sea necesario, contrastarse con imágenes satelitales de referencia independientes.
 
-| Grupo | 2013 | 2025 |
-|---|---:|---:|
-| Bosque natural (3 + 4 + 6) | 47.60 % | 47.33 % |
-| Formación herbácea (12) | 32.66 % | 31.87 % |
-| Mosaico agropecuario (21) | 6.58 % | 6.96 % |
-| Pasto (15) | 0.75 % | 1.50 % |
-| Mosaico agropecuario + pasto (21 + 15) | 7.33 % | 8.45 % |
-| Matorral y otros arbustales (66) | 5.13 % | 5.02 % |
+- **Limitaciones de las clases naturales no boscosas:** Las formaciones herbáceas (clase 12), los matorrales y otros arbustales (clase 66), y los herbazales inundables altoandinos (clase 82) corresponden a coberturas naturales distintas. Sus transiciones no deben interpretarse automáticamente como cambios de uso agropecuario.
 
-*Porcentajes aproximados calculados respecto a la superficie total clasificada en el departamento para cada año. No representan porcentajes provinciales ni miden directamente las transiciones entre clases.*
+- **Alcance temporal del análisis:** La comparación entre 2013 y 2025 permite identificar diferencias entre los años extremos, pero no determina por sí sola el momento exacto en que ocurrió cada transición. Para ello es necesario examinar las matrices de años consecutivos y complementar el análisis con series temporales Landsat.
 
-Estos resultados describen la distribución departamental y sirven como contexto del estudio. Las superficies y porcentajes provinciales se calcularán utilizando exclusivamente el área de interés (AOI) definida para la provincia de Cusco.
-
----
-
-## 4. Limitaciones que debemos considerar
-
-- MapBiomas tiene resolución de 30 m; no identifica con precisión elementos menores que esa escala.
-- La clase 21 agrupa agricultura y pastos; no permite separar ambos usos de manera directa.
-- La clase 15 es una categoría beta y debe revisarse antes de usarla como indicador principal.
-- Las plantaciones forestales (clase 9) son antrópicas y deben diferenciarse del bosque natural.
-- Los cambios de clase pueden incluir errores de clasificación. Revisar las transiciones es necesario antes de atribuirles un significado territorial.
-- MapBiomas no sustituye la validación independiente del estudio.
+- **Validación independiente:** MapBiomas constituye una fuente de referencia para identificar y cuantificar cambios cartográficos de cobertura y uso del suelo, pero no sustituye la validación independiente de los eventos identificados mediante imágenes satelitales y otros datos de referencia.
 
 ---
 
