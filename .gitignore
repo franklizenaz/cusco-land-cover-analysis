@@ -30,11 +30,6 @@ dist/
 data/*
 !data/README.md
 
-notebooks/*
-!notebooks/01_identify_area_polygon.ipynb
-!notebooks/02_explore_mapbiomas.ipynb
-!notebooks/03_landtrendr_analysis.ipynb
-
 outputs/
 
 # Logs y archivos temporales
