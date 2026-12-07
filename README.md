@@ -1,80 +1,48 @@
-# Cambio de Cobertura del Suelo en Cusco
+# Cambio de cobertura del suelo en Cusco
 
-Análisis multitemporal de la variación de cobertura entre áreas de bosque y zonas agrícolas mediante imágenes Landsat 8, LandTrendr y MapBiomas.
+Proyecto de análisis multitemporal de cobertura y uso del suelo en la provincia de Cusco (2013–2025). Integra clasificaciones de **MapBiomas Perú** con series espectrales de **Landsat 8** para estudiar transiciones de cobertura, caracterizar trayectorias de cambio mediante **LandTrendr** y construir un dataset orientado al forecasting.
 
-## Objetivo
+## Flujo de trabajo
 
-Identificar y analizar la variación de cobertura del suelo en Cusco durante el periodo de estudio, con énfasis en la pérdida de áreas de bosque y su transición hacia zonas agrícolas.
+El procesamiento está organizado en cinco notebooks secuenciales:
 
-Se busca determinar:
-
-- Dónde ocurrieron los principales cambios de cobertura.
-- Cuánta superficie de bosque se transformó en zona agrícola.
-- Cómo evolucionaron estos cambios a lo largo del tiempo.
-- Qué patrones espaciales y temporales presentan las áreas afectadas.
-
-## Datos y herramientas
-
-| Recurso | Aplicación |
+| Notebook | Proceso |
 |---|---|
-| [Landsat 8 – USGS](https://www.usgs.gov/landsat-missions/landsat-8) | Imágenes satelitales para construir la serie temporal de cobertura. |
-| [LandTrendr](https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-landtrendr) | Detección y caracterización de cambios en las trayectorias espectrales. |
-| [MapBiomas Perú](https://peru.mapbiomas.org/) | Identificación y análisis de las clases de cobertura del suelo y sus transiciones. |
-| [Google Earth Engine](https://earthengine.google.com/) | Procesamiento y análisis de imágenes satelitales. |
+| `01_identify_area_polygon.ipynb` | Selección, validación y exportación del área de estudio (provincia de Cusco). |
+| `02_explore_mapbiomas.ipynb` | Exploración de MapBiomas, cálculo de superficies, matrices de transición y exportación de rasters. |
+| `03_landtrendr_analysis.ipynb` | Preprocesamiento de Landsat 8, cálculo de NBR, NDVI y NDMI, generación de compuestos anuales y ejecución de LandTrendr por teselas. |
+| `04_integracion_landtrendr_mapbiomas.ipynb` | Integración de los productos, comparación espacial y temporal de eventos y transiciones, y generación de tablas y mapas de coincidencia. |
+| `05_construccion_dataset_forecasting.ipynb` | Construcción del dataset píxel-año con variables espectrales históricas y etiquetas de cobertura para el año siguiente. |
 
-## Metodología
+**Secuencia:** delimitación del área → análisis de coberturas → detección espectral de cambios → integración y comparación → dataset de forecasting.
 
-El proyecto se desarrollará en cuatro etapas:
+## Tecnologías y fuentes
 
-### 1. Preparación de imágenes
+- [Google Earth Engine](https://earthengine.google.com/) para el procesamiento geoespacial en la nube.
+- [Landsat 8 Collection 2 Level-2](https://www.usgs.gov/landsat-missions/landsat-8) para las series de imágenes.
+- [MapBiomas Perú – Colección 4](https://peru.mapbiomas.org/) como fuente de cobertura y uso del suelo.
+- [LandTrendr](https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-landtrendr) para la segmentación temporal de trayectorias espectrales.
+- Python para el procesamiento, integración, análisis y exportación de datos.
 
-- Delimitación del área de estudio.
-- Obtención de imágenes Landsat 8.
-- Filtrado de nubes y sombras.
-- Generación de composiciones anuales.
-- Cálculo de índices espectrales para el análisis de vegetación.
+## Documentación
 
-### 2. Detección temporal de cambios
+La documentación complementaria contiene el detalle técnico y metodológico de cada componente:
 
-Se utilizará LandTrendr para analizar las trayectorias espectrales de los píxeles e identificar posibles perturbaciones en la cobertura.
+- [`mapbiomas.md`](mapbiomas.md): leyenda, clases y criterios de análisis de MapBiomas.
+- [`spectral-indices.md`](spectral-indices.md): definición y uso de NBR, NDVI y NDMI.
+- [`ee-algorithms-temporalsegmentation-landtrendr.md`](ee-algorithms-temporalsegmentation-landtrendr.md): referencia del algoritmo LandTrendr.
+- [`dataset_forecasting_guide.md`](dataset_forecasting_guide.md): estructura, variables, filtros y protocolo del dataset.
 
-Se considerarán aspectos como el año, la magnitud y la duración de los cambios detectados.
+## Entorno
 
-### 3. Identificación de transiciones
+Instala las dependencias de Python desde el archivo incluido:
 
-Los cambios detectados se contrastarán con las clasificaciones anuales de MapBiomas Perú para identificar las transiciones entre bosque y zonas agrícolas.
+```bash
+pip install -r requirements.txt
+```
 
-Se prestará especial atención a:
+Los notebooks que utilizan Google Earth Engine requieren acceso y autenticación de una cuenta habilitada para Earth Engine. Ejecuta los notebooks en el orden indicado y verifica la disponibilidad de los insumos exportados por cada etapa antes de continuar.
 
-- Bosque → Agricultura.
-- Agricultura → Bosque.
-- Permanencia de bosque.
-- Permanencia de zonas agrícolas.
+## Estado del proyecto
 
-### 4. Cuantificación y análisis espacial
-
-Se calcularán las superficies correspondientes a las transiciones identificadas, expresadas en hectáreas.
-
-Se analizará su distribución espacial y evolución temporal para identificar las principales zonas de transformación.
-
-## Resultados esperados
-
-- Mapas anuales de cobertura de bosque y zonas agrícolas.
-- Mapas de cambios y transiciones entre ambas coberturas.
-- Cuantificación de superficies de pérdida y ganancia de bosque.
-- Tablas de áreas por clase y transición.
-- Identificación de zonas con mayor transformación de cobertura.
-- Análisis de la evolución temporal de los cambios.
-
-## Alcance
-
-El análisis se concentrará en la variación de cobertura entre bosque y zonas agrícolas. La detección de cambios mediante LandTrendr y su interpretación temática mediante MapBiomas constituirán los componentes centrales de la metodología.
-
-Los resultados serán incorporados al repositorio conforme avance el procesamiento y análisis de los datos.
-
-## Referencias
-
-- [Landsat 8 – USGS](https://www.usgs.gov/landsat-missions/landsat-8)
-- [LandTrendr – Google Earth Engine](https://developers.google.com/earth-engine/apidocs/ee-algorithms-temporalsegmentation-landtrendr)
-- [MapBiomas Perú](https://peru.mapbiomas.org/)
-- [Google Earth Engine](https://earthengine.google.com/)
+El repositorio documenta el flujo de procesamiento y la construcción de los insumos analíticos. Los resultados, métricas y hallazgos se incorporarán cuando finalicen las etapas de análisis y evaluación.
